@@ -1,0 +1,155 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class GardenServiceGUI extends JFrame implements ActionListener {
+
+    JLabel lblName, lblService, lblVAT, lblDiscount, lblTotal;
+
+    JTextField txtName, txtVAT, txtDiscount, txtTotal;
+
+    JComboBox<String> cmbService;
+
+    JButton btnCalculate, btnClear, btnExit;
+
+    String[] services = {
+            "Lawn Mowing - R500",
+            "Garden Cleaning - R750",
+            "Tree Trimming - R900",
+            "Landscaping - R1200"
+    };
+
+    double[] prices = {500, 750, 900, 1200};
+
+    public GardenServiceGUI() {
+
+        setTitle("Garden Service Customer Report");
+        setSize(450,350);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLayout(new GridLayout(7,2,5,5));
+
+        lblName = new JLabel("Customer Name:");
+        lblService = new JLabel("Garden Service:");
+        lblVAT = new JLabel("VAT (15%):");
+        lblDiscount = new JLabel("Discount (5%):");
+        lblTotal = new JLabel("Total Amount:");
+
+        txtName = new JTextField();
+
+        cmbService = new JComboBox<>(services);
+
+        txtVAT = new JTextField();
+        txtDiscount = new JTextField();
+        txtTotal = new JTextField();
+
+        txtVAT.setEditable(false);
+        txtDiscount.setEditable(false);
+        txtTotal.setEditable(false);
+
+        btnCalculate = new JButton("Calculate");
+        btnClear = new JButton("Clear");
+        btnExit = new JButton("Exit");
+
+        btnCalculate.addActionListener(this);
+        btnClear.addActionListener(this);
+        btnExit.addActionListener(this);
+
+        add(lblName);
+        add(txtName);
+
+        add(lblService);
+        add(cmbService);
+
+        add(lblVAT);
+        add(txtVAT);
+
+        add(lblDiscount);
+        add(txtDiscount);
+
+        add(lblTotal);
+        add(txtTotal);
+
+        add(btnCalculate);
+        add(btnClear);
+
+        add(new JLabel(""));
+        add(btnExit);
+
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        if(e.getSource()==btnCalculate){
+
+            int index = cmbService.getSelectedIndex();
+
+            double price = prices[index];
+
+            double vat = price * 0.15;
+
+            double discount = price * 0.05;
+
+            double total = (price - discount) + vat;
+
+            txtVAT.setText(String.format("R%.2f", vat));
+            txtDiscount.setText(String.format("R%.2f", discount));
+            txtTotal.setText(String.format("R%.2f", total));
+
+        }
+
+        if(e.getSource()==btnClear){
+
+            txtName.setText("");
+            cmbService.setSelectedIndex(0);
+            txtVAT.setText("");
+            txtDiscount.setText("");
+            txtTotal.setText("");
+
+        }
+
+        if(e.getSource()==btnExit){
+
+            System.exit(0);
+
+        }
+
+    }
+
+    public static void main(String[] args) {
+
+        new GardenServiceGUI();
+
+    }
+
+}
+
+Price = R500.00
+
+VAT = 500 × 15%
+    = R75.00
+
+Discount = 500 × 5%
+         = R25.00
+
+Total = (500 − 25) + 75
+      = R550.00
+
+----------------------------------------------------
+        Garden Service Customer Report
+
+Customer Name:   [ Ashrika Maharaj          ]
+
+Garden Service:  [ Lawn Mowing - R500   ▼ ]
+
+VAT (15%):       [ R75.00               ]
+
+Discount (5%):  [ R25.00               ]
+
+Total Amount:   [ R550.00              ]
+
+[ Calculate ]    [ Clear ]
+
+             [ Exit ]
+----------------------------------------------------
